@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Refresh Iframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        iframe {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .error {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            color: #333;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="container"></div>
+
+    <script>
+        // Get URL from query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUrl = urlParams.get('url');
+
+        if (!targetUrl) {
+            document.getElementById('container').innerHTML = `
+                <div class="error">
+                    <div>
+                        <h1>No URL provided</h1>
+                        <p>Add ?url=YOUR_WEBSITE_URL to the address bar</p>
+                        <p style="margin-top: 10px">Example: ?url=https://example.com</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            const container = document.getElementById('container');
+
+            function loadIframe() {
+                // Create new iframe
+                const iframe = document.createElement('iframe');
+                iframe.src = targetUrl;
+
+                // Replace old iframe with new one
+                container.innerHTML = '';
+                container.appendChild(iframe);
+            }
+
+            // Load initially
+            loadIframe();
+
+            // Reload every minute
+            setInterval(loadIframe, 60000);
+        }
+    </script>
+</body>
+</html>
