@@ -51,6 +51,8 @@
         // Get URL from query parameter
         const urlParams = new URLSearchParams(window.location.search);
         const targetUrl = urlParams.get('url');
+        const intervalSeconds = parseInt(urlParams.get('interval')) || 60;
+        const intervalMs = intervalSeconds * 1000;
 
         if (!targetUrl) {
             document.getElementById('container').innerHTML = `
@@ -58,7 +60,8 @@
                     <div>
                         <h1>No URL provided</h1>
                         <p>Add ?url=YOUR_WEBSITE_URL to the address bar</p>
-                        <p style="margin-top: 10px">Example: ?url=https://example.com</p>
+                        <p style="margin-top: 10px">Example: ?url=https://example.com&interval=5</p>
+                        <p style="margin-top: 5px; font-size: 14px; color: #666;">interval is in seconds (default: 60)</p>
                     </div>
                 </div>
             `;
@@ -78,8 +81,8 @@
             // Load initially
             loadIframe();
 
-            // Reload every minute
-            setInterval(loadIframe, 60000);
+            // Reload at specified interval
+            setInterval(loadIframe, intervalMs);
         }
     </script>
 </body>
